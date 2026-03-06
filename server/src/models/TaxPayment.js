@@ -11,7 +11,6 @@ const TaxPaymentSchema = new mongoose.Schema(
     amount: { type: Number, required: true },
     lateFee: { type: Number, default: 0 },
     paymentMethod: { type: String, required: true },
-    // Razorpay fields
     orderId: { type: String },
     paymentId: { type: String },
     signature: { type: String },

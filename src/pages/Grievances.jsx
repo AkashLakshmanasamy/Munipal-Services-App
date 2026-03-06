@@ -25,14 +25,12 @@ function Grievances() {
     setMessage("");
 
     try {
-      // Validate form
       if (!grievanceData.name || !grievanceData.email || !grievanceData.subject || !grievanceData.message) {
         setMessage("Please fill in all required fields");
         setSubmitting(false);
         return;
       }
 
-      // Email validation
       const emailRegex = /^\S+@\S+\.\S+$/;
       if (!emailRegex.test(grievanceData.email)) {
         setMessage("Please enter a valid email address");
@@ -40,7 +38,6 @@ function Grievances() {
         return;
       }
 
-      // Simulate API call (replace with actual API endpoint)
       const response = await api.post("/api/grievances", grievanceData, {
         headers: {
           "Content-Type": "application/json",
@@ -50,7 +47,6 @@ function Grievances() {
 
       setMessage("Grievance submitted successfully! Your complaint ID: " + response.data.complaintId);
       
-      // Reset form
       setGrievanceData({
         name: "",
         email: "",
@@ -88,15 +84,12 @@ function Grievances() {
     }
 
     try {
-      // Simulate API call (replace with actual API endpoint)
       const response = await api.get(`/api/grievances/${complaintId}`, {
         timeout: 10000
       });
 
-      // Assuming the API returns status in the response
       const complaintStatus = response.data.status || "Pending";
       
-      // Set appropriate status emoji based on the status
       if (complaintStatus.toLowerCase().includes("resolved")) {
         setStatus("✅ Resolved");
       } else if (complaintStatus.toLowerCase().includes("progress")) {
@@ -130,7 +123,6 @@ function Grievances() {
         please submit your grievance below. You can also track your complaint status.
       </p>
 
-      {/* Complaint Form */}
       <div className="contact-card">
         <h2 className="section-title">Submit a Grievance</h2>
         <form onSubmit={handleSubmitGrievance}>
@@ -201,7 +193,6 @@ function Grievances() {
         </form>
       </div>
 
-      {/* Complaint Tracker */}
       <div className="contact-card tracker-card" style={{ marginTop: "2rem" }}>
         <h2 className="section-title">Track Your Complaint</h2>
         <form onSubmit={handleTrack}>
@@ -492,7 +483,6 @@ function Grievances() {
           background: rgba(231, 76, 60, 0.1);
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -520,7 +510,6 @@ function Grievances() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 768px) {
           .form-grid {
             grid-template-columns: 1fr;

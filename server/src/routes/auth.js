@@ -5,12 +5,10 @@ import { sendEmail, buildDecisionEmail } from "../utils/mailer.js";
 
 const router = Router();
 
-// User Registration
 router.post("/register", async (req, res) => {
   try {
     const { username, email, password, confirmPassword } = req.body;
 
-    // Validation
     if (!username || !email || !password || !confirmPassword) {
       return res.status(400).json({ ok: false, error: "All fields are required" });
     }
@@ -27,7 +25,6 @@ router.post("/register", async (req, res) => {
       return res.status(400).json({ ok: false, error: "Username must be at least 3 characters" });
     }
 
-    // Check if username or email already exists
     const existingUser = await User.findOne({
       $or: [{ username: username.toLowerCase() }, { email: email.toLowerCase() }]
     });
@@ -41,7 +38,6 @@ router.post("/register", async (req, res) => {
       }
     }
 
-    // Create user
     const user = await User.create({
       username: username.toLowerCase(),
       email: email.toLowerCase(),
@@ -49,10 +45,8 @@ router.post("/register", async (req, res) => {
       role: "user"
     });
 
-    // Generate token
     const token = generateToken(user._id);
 
-    // Send welcome email
     try {
       await sendEmail(
         user.email,
@@ -92,7 +86,6 @@ router.post("/register", async (req, res) => {
   }
 });
 
-// User Login
 router.post("/login", async (req, res) => {
   try {
     const { username, password } = req.body;
@@ -101,7 +94,6 @@ router.post("/login", async (req, res) => {
       return res.status(400).json({ ok: false, error: "Username and password are required" });
     }
 
-    // Find user by username or email
     const user = await User.findOne({
       $or: [
         { username: username.toLowerCase() },
@@ -113,13 +105,11 @@ router.post("/login", async (req, res) => {
       return res.status(401).json({ ok: false, error: "Invalid credentials" });
     }
 
-    // Check password
     const isPasswordValid = await user.comparePassword(password);
     if (!isPasswordValid) {
       return res.status(401).json({ ok: false, error: "Invalid credentials" });
     }
 
-    // Generate token
     const token = generateToken(user._id);
 
     res.json({
@@ -140,7 +130,6 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// Get current user profile
 router.get("/profile", authenticateToken, async (req, res) => {
   try {
     res.json({
@@ -153,14 +142,12 @@ router.get("/profile", authenticateToken, async (req, res) => {
   }
 });
 
-// Update user profile
 router.put("/profile", authenticateToken, async (req, res) => {
   try {
     const { email } = req.body;
     const updates = {};
 
     if (email && email !== req.user.email) {
-      // Check if email already exists
       const existingUser = await User.findOne({ email: email.toLowerCase() });
       if (existingUser) {
         return res.status(400).json({ ok: false, error: "Email already exists" });
@@ -190,7 +177,6 @@ router.put("/profile", authenticateToken, async (req, res) => {
   }
 });
 
-// Change password
 router.put("/change-password", authenticateToken, async (req, res) => {
   try {
     const { currentPassword, newPassword, confirmPassword } = req.body;
@@ -207,7 +193,6 @@ router.put("/change-password", authenticateToken, async (req, res) => {
       return res.status(400).json({ ok: false, error: "New password must be at least 6 characters" });
     }
 
-    // Verify current password
     const user = await User.findById(req.user._id);
     const isCurrentPasswordValid = await user.comparePassword(currentPassword);
     
@@ -215,7 +200,6 @@ router.put("/change-password", authenticateToken, async (req, res) => {
       return res.status(400).json({ ok: false, error: "Current password is incorrect" });
     }
 
-    // Update password
     user.password = newPassword;
     await user.save();
 

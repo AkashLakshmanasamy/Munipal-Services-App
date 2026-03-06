@@ -34,26 +34,22 @@ function CommunityCertificateForm() {
   const validateForm = () => {
     const newErrors = {};
     
-    // Validate Aadhaar
     if (!formData.aadhaar) {
       newErrors.aadhaar = "Aadhaar number is required";
     } else if (!/^\d{12}$/.test(formData.aadhaar)) {
       newErrors.aadhaar = "Aadhaar must be exactly 12 digits";
     }
     
-    // Validate mobile
     if (!formData.mobile) {
       newErrors.mobile = "Mobile number is required";
     } else if (!/^[0-9+\-\s()]{10,}$/.test(formData.mobile)) {
       newErrors.mobile = "Please enter a valid mobile number";
     }
     
-    // Validate email if provided
     if (formData.email && !/^\S+@\S+\.\S+$/.test(formData.email)) {
       newErrors.email = "Please enter a valid email address";
     }
     
-    // Validate required files
     if (!files.aadhaarFile) newErrors.aadhaarFile = "Aadhaar card is required";
     if (!files.addressProof) newErrors.addressProof = "Address proof is required";
     if (!files.parentCommunityCert) newErrors.parentCommunityCert = "Parent's community certificate is required";
@@ -66,7 +62,6 @@ function CommunityCertificateForm() {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
     
-    // Clear error when user types
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: "" }));
     }
@@ -76,20 +71,17 @@ function CommunityCertificateForm() {
     const { name, files: fileList } = e.target;
     setFiles(prev => ({ ...prev, [name]: fileList[0] }));
     
-    // Clear error when user selects a file
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: "" }));
     }
   };
 
-  // Format Aadhaar input as user types (visual formatting only)
   const handleAadhaarChange = (e) => {
     let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
     if (value.length > 12) {
       value = value.slice(0, 12); // Limit to 12 digits
     }
     
-    // Visual formatting (doesn't affect the actual value)
     let displayValue = value;
     if (value.length > 8) {
       displayValue = `${value.slice(0, 4)} ${value.slice(4, 8)} ${value.slice(8)}`;
@@ -97,11 +89,9 @@ function CommunityCertificateForm() {
       displayValue = `${value.slice(0, 4)} ${value.slice(4)}`;
     }
     
-    // Update the input display but store only digits
     e.target.value = displayValue;
     setFormData(prev => ({ ...prev, aadhaar: value }));
     
-    // Clear error when user types
     if (errors.aadhaar) {
       setErrors(prev => ({ ...prev, aadhaar: "" }));
     }
@@ -121,12 +111,10 @@ function CommunityCertificateForm() {
     try {
       const data = new FormData();
       
-      // Append form data
       Object.keys(formData).forEach(key => {
         data.append(key, formData[key]);
       });
       
-      // Append files
       Object.keys(files).forEach(key => {
         if (files[key]) {
           data.append(key, files[key]);
@@ -142,7 +130,6 @@ function CommunityCertificateForm() {
       setMessage("Application submitted successfully!");
       console.log("Application ID:", response.data.applicationId || response.data.id);
       
-      // Reset form
       setFormData({
         applicantName: "",
         fatherName: "",
@@ -168,7 +155,6 @@ function CommunityCertificateForm() {
         birthOrSchoolCert: null
       });
       
-      // Reset file inputs
       const fileInputs = document.querySelectorAll('input[type="file"]');
       fileInputs.forEach(input => input.value = "");
       
@@ -178,13 +164,10 @@ function CommunityCertificateForm() {
       if (error.code === 'ECONNABORTED') {
         setMessage("Request timeout. Please check your connection and try again.");
       } else if (error.response) {
-        // Server responded with error status
         setMessage(`Error: ${error.response.data.error || error.response.statusText}`);
       } else if (error.request) {
-        // Request was made but no response received
         setMessage("Network error. Please check your connection and try again.");
       } else {
-        // Other errors
         setMessage("Error submitting application. Please try again.");
       }
     } finally {
@@ -198,7 +181,6 @@ function CommunityCertificateForm() {
       <div className="contact-card">
         <form onSubmit={handleSubmit}>
           <div className="form-grid">
-            {/* Applicant Details */}
             <div className="form-group">
               <label htmlFor="applicantName">Applicant Full Name</label>
               <input 
@@ -288,7 +270,6 @@ function CommunityCertificateForm() {
               />
             </div>
 
-            {/* Address */}
             <div className="form-group full">
               <label htmlFor="address">Permanent Address</label>
               <textarea 
@@ -311,7 +292,6 @@ function CommunityCertificateForm() {
               ></textarea>
             </div>
 
-            {/* Contact */}
             <div className="form-group">
               <label htmlFor="aadhaar">Aadhaar Number</label>
               <input 
@@ -350,7 +330,6 @@ function CommunityCertificateForm() {
               {errors.email && <span className="error-text">{errors.email}</span>}
             </div>
 
-            {/* Nativity */}
             <div className="form-group">
               <label htmlFor="district">District</label>
               <input 
@@ -385,7 +364,6 @@ function CommunityCertificateForm() {
               />
             </div>
 
-            {/* Documents Upload */}
             <div className="form-group full">
               <label>Upload Aadhaar Card</label>
               <input 
@@ -430,14 +408,12 @@ function CommunityCertificateForm() {
             </div>
           </div>
 
-          {/* Status Message */}
           {message && (
             <div className={`message ${message.includes("Error") ? "error" : "success"}`}>
               {message}
             </div>
           )}
 
-          {/* Submit */}
           <div className="submit-container">
             <button className="btn btn-primary" type="submit" disabled={submitting}>
               {submitting ? "Submitting..." : "Submit Application"}
@@ -649,7 +625,6 @@ function CommunityCertificateForm() {
           transform: translateY(-1px);
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -677,7 +652,6 @@ function CommunityCertificateForm() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 768px) {
           .form-grid {
             grid-template-columns: 1fr;

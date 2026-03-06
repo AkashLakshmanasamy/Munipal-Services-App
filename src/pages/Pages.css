@@ -15,9 +15,7 @@
 
 .page-container .btn { margin-top: 1rem; }
 
-/* Pages.css */
 
-/* Grid for cards */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -25,13 +23,11 @@
   justify-items: center;
 }
 
-/* Card link wrapper */
 .card-link {
   text-decoration: none;
   color: inherit;
 }
 
-/* Card styles */
 .card {
   background-color: #fff;
   padding: 20px;
@@ -68,20 +64,17 @@
   font-size: 14px;
   color: #555;
 }
-/* Make app full height with flex layout */
 .app-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-/* Main content grows to fill available space */
 .content {
   flex: 1;
   padding: 20px;
 }
 
-/* Footer always at bottom */
 .footer {
   background: #222;
   color: #fff;

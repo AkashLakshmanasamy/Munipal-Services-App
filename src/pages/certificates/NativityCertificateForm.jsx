@@ -42,7 +42,6 @@ function NativityCertificateForm() {
           }}
         >
           <div className="form-grid">
-            {/* Personal Details */}
             <div className="form-group">
               <label htmlFor="applicantName">Applicant Full Name</label>
               <input id="applicantName" name="applicantName" type="text" required />
@@ -72,7 +71,6 @@ function NativityCertificateForm() {
               <input id="mobile" name="mobile" type="tel" required />
             </div>
 
-            {/* File Upload Section */}
             <div className="form-group full">
               <h3 className="section-subtitle">Upload Required Documents</h3>
             </div>
@@ -293,7 +291,6 @@ function NativityCertificateForm() {
           transform: translateY(-1px);
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -321,7 +318,6 @@ function NativityCertificateForm() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 768px) {
           .form-grid {
             grid-template-columns: 1fr;

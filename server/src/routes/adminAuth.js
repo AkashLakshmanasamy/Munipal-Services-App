@@ -5,17 +5,14 @@ import { sendEmail, buildDecisionEmail } from "../utils/mailer.js";
 
 const router = Router();
 
-// Admin Registration (protected - only existing admins can create new admins)
 router.post("/register", authenticateToken, requireAdmin, async (req, res) => {
   try {
     const { username, email, password, confirmPassword, adminCode } = req.body;
 
-    // Validation
     if (!username || !email || !password || !confirmPassword || !adminCode) {
       return res.status(400).json({ ok: false, error: "All fields are required" });
     }
 
-    // Verify admin code (you can set this in environment variables)
     const ADMIN_CODE = process.env.ADMIN_CODE || "ADMIN2025";
     if (adminCode !== ADMIN_CODE) {
       return res.status(400).json({ ok: false, error: "Invalid admin code" });
@@ -33,7 +30,6 @@ router.post("/register", authenticateToken, requireAdmin, async (req, res) => {
       return res.status(400).json({ ok: false, error: "Username must be at least 3 characters" });
     }
 
-    // Check if username or email already exists
     const existingUser = await User.findOne({
       $or: [{ username: username.toLowerCase() }, { email: email.toLowerCase() }]
     });
@@ -47,7 +43,6 @@ router.post("/register", authenticateToken, requireAdmin, async (req, res) => {
       }
     }
 
-    // Create admin user
     const adminUser = await User.create({
       username: username.toLowerCase(),
       email: email.toLowerCase(),
@@ -55,10 +50,8 @@ router.post("/register", authenticateToken, requireAdmin, async (req, res) => {
       role: "admin"
     });
 
-    // Generate token
     const token = generateToken(adminUser._id);
 
-    // Send welcome email
     try {
       await sendEmail(
         adminUser.email,
@@ -98,7 +91,6 @@ router.post("/register", authenticateToken, requireAdmin, async (req, res) => {
   }
 });
 
-// Admin Login
 router.post("/login", async (req, res) => {
   try {
     const { username, password } = req.body;
@@ -107,7 +99,6 @@ router.post("/login", async (req, res) => {
       return res.status(400).json({ ok: false, error: "Username and password are required" });
     }
 
-    // Find admin by username or email
     const adminUser = await User.findOne({
       $or: [
         { username: username.toLowerCase() },
@@ -120,13 +111,11 @@ router.post("/login", async (req, res) => {
       return res.status(401).json({ ok: false, error: "Invalid admin credentials" });
     }
 
-    // Check password
     const isPasswordValid = await adminUser.comparePassword(password);
     if (!isPasswordValid) {
       return res.status(401).json({ ok: false, error: "Invalid admin credentials" });
     }
 
-    // Generate token
     const token = generateToken(adminUser._id);
 
     res.json({
@@ -147,23 +136,19 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// Create initial admin (first time setup)
 router.post("/setup", async (req, res) => {
   try {
     const { username, email, password, confirmPassword, adminCode } = req.body;
 
-    // Validation
     if (!username || !email || !password || !confirmPassword || !adminCode) {
       return res.status(400).json({ ok: false, error: "All fields are required" });
     }
 
-    // Verify admin code
     const ADMIN_CODE = process.env.ADMIN_CODE || "ADMIN2025";
     if (adminCode !== ADMIN_CODE) {
       return res.status(400).json({ ok: false, error: "Invalid admin code" });
     }
 
-    // Check if any admin already exists
     const existingAdmin = await User.findOne({ role: "admin" });
     if (existingAdmin) {
       return res.status(400).json({ ok: false, error: "Admin already exists. Use regular admin registration." });
@@ -181,7 +166,6 @@ router.post("/setup", async (req, res) => {
       return res.status(400).json({ ok: false, error: "Username must be at least 3 characters" });
     }
 
-    // Check if username or email already exists
     const existingUser = await User.findOne({
       $or: [{ username: username.toLowerCase() }, { email: email.toLowerCase() }]
     });
@@ -195,7 +179,6 @@ router.post("/setup", async (req, res) => {
       }
     }
 
-    // Create initial admin
     const adminUser = await User.create({
       username: username.toLowerCase(),
       email: email.toLowerCase(),
@@ -203,10 +186,8 @@ router.post("/setup", async (req, res) => {
       role: "admin"
     });
 
-    // Generate token
     const token = generateToken(adminUser._id);
 
-    // Send welcome email
     try {
       await sendEmail(
         adminUser.email,

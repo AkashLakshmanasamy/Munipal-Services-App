@@ -5,7 +5,6 @@ import TaxPayment from "../models/TaxPayment.js";
 
 const router = Router();
 
-// Create Razorpay order for a tax payment
 router.post("/create-order", async (req, res) => {
   try {
     const { type, identifiers, billMonth, period, dueDate, amount, lateFee, paymentMethod } = req.body;
@@ -45,7 +44,6 @@ router.post("/create-order", async (req, res) => {
   }
 });
 
-// Verify Razorpay payment
 router.post("/verify", async (req, res) => {
   try {
     const { paymentId, orderId, signature, id } = req.body;

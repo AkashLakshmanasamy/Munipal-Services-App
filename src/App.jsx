@@ -37,24 +37,20 @@ function App() {
               <Route path="/certificates" element={<Certificates />} />
               <Route path="/taxes" element={<Taxes />} />
               <Route path="/grievances" element={<Grievances />} />
-              {/* Auth routes */}
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/admin-login" element={<AdminLogin />} />
 
-              {/* Protected routes */}
               <Route path="/admin" element={
                 <ProtectedRoute requireAdmin={true}>
                   <Admin />
                 </ProtectedRoute>
               } />
-              {/* Taxes forms */}
               <Route path="/taxes/property" element={<PropertyTaxForm />} />
               <Route path="/taxes/water" element={<WaterTaxForm />} />
               <Route path="/taxes/electricity" element={<ElectricityBillForm />} />
               <Route path="/taxes/gas" element={<GasTaxForm />} />
               <Route path="/taxes/land" element={<LandTaxForm />} />
-              {/* Certificates forms */}
               <Route path="/certificates/birth" element={<BirthCertificateForm />} />
               <Route path="/certificates/death" element={<DeathCertificateForm />} />
               <Route path="/certificates/community" element={<CommunityCertificateForm />} />

@@ -28,14 +28,11 @@ app.use(express.urlencoded({ extended: true }));
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Serve uploads statically from server/uploads
 const uploadsPath = path.join(__dirname, "../uploads");
 app.use("/uploads", express.static(uploadsPath));
 
-// Also try serving from project root /server/uploads in case of different CWD
 app.use("/uploads", express.static(path.join(process.cwd(), "server", "uploads")));
 
-// Routes
 app.use("/api/birth-certificate", birthCertificateRouter);
 app.use("/api/death-certificate", deathCertificateRouter);
 app.use("/api/community-certificate", communityCertificateRouter);

@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import api from "../../utils/api";
 
 function IncomeCertificateForm() {
-  // State to store selected file names
   const [files, setFiles] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
@@ -43,7 +42,6 @@ function IncomeCertificateForm() {
           }}
         >
           <div className="form-grid">
-            {/* Personal Details */}
             <div className="form-group">
               <label htmlFor="applicantName">Applicant Full Name</label>
               <input id="applicantName" name="applicantName" type="text" required />
@@ -90,7 +88,6 @@ function IncomeCertificateForm() {
               <input id="annualIncome" name="annualIncome" type="number" required />
             </div>
 
-            {/* File Upload Section */}
             <div className="form-group full">
               <h3 className="section-subtitle">Upload Required Documents</h3>
             </div>
@@ -312,7 +309,6 @@ function IncomeCertificateForm() {
           transform: translateY(-1px);
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -340,7 +336,6 @@ function IncomeCertificateForm() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 768px) {
           .form-grid {
             grid-template-columns: 1fr;

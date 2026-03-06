@@ -1,4 +1,3 @@
-// Frontend: BirthCertificateForm.js
 import React, { useState } from "react";
 import api from "../../utils/api";
 
@@ -39,7 +38,6 @@ function BirthCertificateForm() {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
     
-    // Clear error when user types
     if (errors[id]) {
       setErrors(prev => ({ ...prev, [id]: "" }));
     }
@@ -53,7 +51,6 @@ function BirthCertificateForm() {
   const validateForm = () => {
     const newErrors = {};
     
-    // Validate Aadhaar numbers
     if (formData.fatherAadhaar && !validateAadhaar(formData.fatherAadhaar)) {
       newErrors.fatherAadhaar = "Aadhaar must be exactly 12 digits";
     }
@@ -62,14 +59,12 @@ function BirthCertificateForm() {
       newErrors.motherAadhaar = "Aadhaar must be exactly 12 digits";
     }
     
-    // Validate contact number
     if (!formData.contact) {
       newErrors.contact = "Contact number is required";
     } else if (!/^[0-9+\-\s()]{10,}$/.test(formData.contact)) {
       newErrors.contact = "Please enter a valid contact number";
     }
     
-    // Validate email if provided
     if (formData.email && !/^\S+@\S+\.\S+$/.test(formData.email)) {
       newErrors.email = "Please enter a valid email address";
     }
@@ -92,12 +87,10 @@ function BirthCertificateForm() {
     try {
       const data = new FormData();
       
-      // Append form data
       Object.keys(formData).forEach(key => {
         data.append(key, formData[key]);
       });
       
-      // Append files
       Object.keys(files).forEach(key => {
         if (files[key]) {
           data.append(key, files[key]);
@@ -113,7 +106,6 @@ function BirthCertificateForm() {
       setMessage("Application submitted successfully!");
       console.log("Application ID:", response.data.applicationId || response.data.id);
       
-      // Reset form
       setFormData({
         childName: "",
         dob: "",
@@ -150,14 +142,12 @@ function BirthCertificateForm() {
     }
   };
 
-  // Format Aadhaar input as user types (visual formatting only)
   const handleAadhaarChange = (e, field) => {
     let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
     if (value.length > 12) {
       value = value.slice(0, 12); // Limit to 12 digits
     }
     
-    // Visual formatting (doesn't affect the actual value)
     let displayValue = value;
     if (value.length > 8) {
       displayValue = `${value.slice(0, 4)} ${value.slice(4, 8)} ${value.slice(8)}`;
@@ -165,11 +155,9 @@ function BirthCertificateForm() {
       displayValue = `${value.slice(0, 4)} ${value.slice(4)}`;
     }
     
-    // Update the input display but store only digits
     e.target.value = displayValue;
     setFormData(prev => ({ ...prev, [field]: value }));
     
-    // Clear error when user types
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: "" }));
     }
@@ -181,7 +169,6 @@ function BirthCertificateForm() {
       <div className="contact-card">
         <form onSubmit={handleSubmit}>
           <div className="form-grid">
-            {/* Child Details */}
             <div className="form-group">
               <label htmlFor="childName">Child's Full Name</label>
               <input 
@@ -227,7 +214,6 @@ function BirthCertificateForm() {
               />
             </div>
 
-            {/* Parent Details */}
             <div className="form-group">
               <label htmlFor="fatherName">Father's Name</label>
               <input 
@@ -273,7 +259,6 @@ function BirthCertificateForm() {
               <div className="hint">12 digits without spaces (visual formatting only)</div>
             </div>
 
-            {/* Address */}
             <div className="form-group full">
               <label htmlFor="address">Permanent Address</label>
               <textarea 
@@ -315,7 +300,6 @@ function BirthCertificateForm() {
               {errors.email && <span className="error-text">{errors.email}</span>}
             </div>
 
-            {/* Informant */}
             <div className="form-group">
               <label htmlFor="informantName">Informant's Name</label>
               <input 
@@ -337,7 +321,6 @@ function BirthCertificateForm() {
               />
             </div>
 
-            {/* Documents Upload */}
             <div className="form-group full">
               <label>Upload Proof of Birth (Hospital/Doctor Certificate)</label>
               <input 
@@ -370,14 +353,12 @@ function BirthCertificateForm() {
             </div>
           </div>
 
-          {/* Status Message */}
           {message && (
             <div className={`message ${message.includes("Error") ? "error" : "success"}`}>
               {message}
             </div>
           )}
 
-          {/* Submit */}
           <div className="submit-container">
             <button 
               className="btn btn-primary" 
@@ -593,7 +574,6 @@ function BirthCertificateForm() {
           transform: translateY(-1px);
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -621,7 +601,6 @@ function BirthCertificateForm() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 768px) {
           .form-grid {
             grid-template-columns: 1fr;

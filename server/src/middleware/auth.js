@@ -3,7 +3,6 @@ import User from "../models/User.js";
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key-change-in-production";
 
-// Middleware to verify JWT token
 export const authenticateToken = async (req, res, next) => {
   try {
     const authHeader = req.headers["authorization"];
@@ -33,7 +32,6 @@ export const authenticateToken = async (req, res, next) => {
   }
 };
 
-// Middleware to check if user is admin
 export const requireAdmin = (req, res, next) => {
   if (req.user.role !== "admin") {
     return res.status(403).json({ ok: false, error: "Admin access required" });
@@ -41,7 +39,6 @@ export const requireAdmin = (req, res, next) => {
   next();
 };
 
-// Middleware to check if user is regular user
 export const requireUser = (req, res, next) => {
   if (req.user.role !== "user") {
     return res.status(403).json({ ok: false, error: "User access required" });
@@ -49,7 +46,6 @@ export const requireUser = (req, res, next) => {
   next();
 };
 
-// Generate JWT token
 export const generateToken = (userId) => {
   return jwt.sign({ userId }, JWT_SECRET, { expiresIn: "7d" });
 };

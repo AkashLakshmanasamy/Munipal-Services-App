@@ -8,7 +8,6 @@ function ElectricityBillForm() {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
 
-  // Calculate late fee based on due date
   const handleDueDateChange = (e) => {
     const selectedDate = new Date(e.target.value);
     setDueDate(e.target.value);
@@ -130,7 +129,6 @@ function ElectricityBillForm() {
               />
             </div>
 
-            {/* Show late fee if applicable */}
             {lateFee > 0 && (
               <div className="form-group full">
                 <p style={{ color: "red", fontWeight: "bold" }}>
@@ -139,7 +137,6 @@ function ElectricityBillForm() {
               </div>
             )}
 
-            {/* Payment Method Selection */}
             <div className="form-group full">
               <label htmlFor="paymentMethod">Select Payment Method</label>
               <select id="paymentMethod" name="paymentMethod" required>
@@ -153,7 +150,6 @@ function ElectricityBillForm() {
             </div>
           </div>
 
-          {/* Total Payable */}
           <div className="form-group full" style={{ marginTop: "1rem", fontWeight: "bold", fontSize: "1.1rem" }}>
             Total Payable: ₹{amount + lateFee}
           </div>
@@ -336,7 +332,6 @@ function ElectricityBillForm() {
           transform: translateY(-1px);
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -364,7 +359,6 @@ function ElectricityBillForm() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 768px) {
           .form-grid {
             grid-template-columns: 1fr;

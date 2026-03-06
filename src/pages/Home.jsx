@@ -6,7 +6,6 @@ function Home() {
   const statsRef = useRef(null);
   
   useEffect(() => {
-    // Intersection Observer for animations
     const observerOptions = {
       threshold: 0.3,
       rootMargin: "0px"
@@ -20,7 +19,6 @@ function Home() {
       });
     }, observerOptions);
     
-    // Observe all elements with the 'observe' class
     document.querySelectorAll('.observe').forEach(el => {
       observer.observe(el);
     });
@@ -30,7 +28,6 @@ function Home() {
 
   return (
     <div className="home-container">
-      {/* Hero Section */}
       <section className="hero" ref={heroRef}>
         <div className="hero-background">
           <div className="gradient-bg">
@@ -97,7 +94,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Features Section */}
       <section className="features">
         <div className="section-header observe">
           <h2>Our Services</h2>
@@ -143,7 +139,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Stats Section */}
       <section className="stats" ref={statsRef}>
         <div className="stats-background">
           <div className="stats-gradient"></div>
@@ -172,7 +167,6 @@ function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
       <section className="cta-section">
         <div className="cta-background">
           <div className="cta-gradient"></div>
@@ -201,7 +195,6 @@ function Home() {
           color: #2c3e50;
         }
         
-        /* Hero Section */
         .hero {
           position: relative;
           padding: 6rem 2rem;
@@ -534,7 +527,6 @@ function Home() {
           animation: scroll-line 2s infinite;
         }
         
-        /* Features Section */
         .features {
           padding: 8rem 2rem;
           background: white;
@@ -649,7 +641,6 @@ function Home() {
           line-height: 1.6;
         }
         
-        /* Stats Section */
         .stats {
           position: relative;
           background: linear-gradient(135deg, #1a5276 0%, #2c3e50 100%);
@@ -723,7 +714,6 @@ function Home() {
           opacity: 0.9;
         }
         
-        /* CTA Section */
         .cta-section {
           position: relative;
           padding: 8rem 2rem;
@@ -791,7 +781,6 @@ function Home() {
           color: white;
         }
         
-        /* Animation Classes */
         .observe {
           opacity: 0;
           transform: translateY(30px);
@@ -803,7 +792,6 @@ function Home() {
           transform: translateY(0);
         }
         
-        /* Animations */
         @keyframes float {
           0%, 100% {
             transform: translateY(0);
@@ -879,7 +867,6 @@ function Home() {
           }
         }
         
-        /* Responsive Design */
         @media (max-width: 968px) {
           .hero-content {
             grid-template-columns: 1fr;

@@ -253,14 +253,12 @@ function Taxes() {
           left: 100%;
         }
         
-        /* Staggered animation for cards */
         .services-grid .card:nth-child(1) { animation-delay: 0.1s; }
         .services-grid .card:nth-child(2) { animation-delay: 0.2s; }
         .services-grid .card:nth-child(3) { animation-delay: 0.3s; }
         .services-grid .card:nth-child(4) { animation-delay: 0.4s; }
         .services-grid .card:nth-child(5) { animation-delay: 0.5s; }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -288,7 +286,6 @@ function Taxes() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 1100px) {
           .services-grid {
             grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));

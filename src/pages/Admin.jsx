@@ -569,7 +569,6 @@ function Admin() {
           animation: pulse 1.5s infinite;
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -603,7 +602,6 @@ function Admin() {
           100% { opacity: 1; }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 1200px) {
           .admin-row {
             grid-template-columns: repeat(4, 1fr);
@@ -660,7 +658,6 @@ function Admin() {
           }
         }
 
-        /* Document Viewer Styles */
         .view-docs-btn {
           background: #3498db;
           color: white;

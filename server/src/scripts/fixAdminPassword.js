@@ -9,11 +9,9 @@ const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/munici
 
 async function fixAdminPassword() {
   try {
-    // Connect to MongoDB
     await mongoose.connect(MONGODB_URI);
     console.log("Connected to MongoDB");
 
-    // Delete existing admin user
     await User.deleteOne({ 
       $or: [
         { username: "murugan" },
@@ -22,7 +20,6 @@ async function fixAdminPassword() {
     });
     console.log("Deleted existing admin user");
 
-    // Create new admin user (password will be hashed by the pre-save hook)
     const adminUser = await User.create({
       username: "murugan",
       email: "murugan@gmail.com",
@@ -38,7 +35,6 @@ async function fixAdminPassword() {
     console.log("Role: admin");
     console.log("User ID:", adminUser._id);
 
-    // Test the password
     const isPasswordValid = await adminUser.comparePassword("123456");
     console.log("Password test (123456):", isPasswordValid ? "✅ Valid" : "❌ Invalid");
 

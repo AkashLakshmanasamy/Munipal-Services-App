@@ -9,11 +9,9 @@ const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/munici
 
 async function createAdmin() {
   try {
-    // Connect to MongoDB
     await mongoose.connect(MONGODB_URI);
     console.log("Connected to MongoDB");
 
-    // Check if admin already exists
     const existingAdmin = await User.findOne({ 
       $or: [
         { username: "murugan" },
@@ -30,11 +28,9 @@ async function createAdmin() {
       process.exit(0);
     }
 
-    // Hash password
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash("123456", salt);
 
-    // Create admin user
     const adminUser = await User.create({
       username: "murugan",
       email: "murugan@gmail.com",

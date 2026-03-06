@@ -25,24 +25,20 @@ function Register() {
   const validateForm = () => {
     const newErrors = {};
     
-    // Validate username
     if (formData.username.length < 3) {
       newErrors.username = "Username must be at least 3 characters";
     }
     
-    // Validate email
     if (!formData.email) {
       newErrors.email = "Email is required";
     } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
       newErrors.email = "Please enter a valid email address";
     }
     
-    // Validate password
     if (formData.password.length < 6) {
       newErrors.password = "Password must be at least 6 characters";
     }
     
-    // Validate confirm password
     if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = "Passwords do not match";
     }
@@ -58,7 +54,6 @@ function Register() {
       [name]: value
     });
     
-    // Clear error when user types
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: "" }));
     }
@@ -399,7 +394,6 @@ function Register() {
           text-decoration: underline;
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -427,7 +421,6 @@ function Register() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 768px) {
           .form-grid {
             grid-template-columns: 1fr;

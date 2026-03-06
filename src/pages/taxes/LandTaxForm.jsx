@@ -8,7 +8,6 @@ function LandTaxForm() {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
 
-  // Handle due date check
   const handleDueDateChange = (e) => {
     const selectedDate = new Date(e.target.value);
     setDueDate(e.target.value);
@@ -21,7 +20,6 @@ function LandTaxForm() {
     }
   };
 
-  // Handle amount update
   const handleAmountChange = (e) => {
     setAmount(parseFloat(e.target.value) || 0);
   };
@@ -135,7 +133,6 @@ function LandTaxForm() {
               />
             </div>
 
-            {/* Late Fee Info */}
             {lateFee > 0 && (
               <div className="form-group full">
                 <p style={{ color: "red", fontWeight: "bold" }}>
@@ -144,7 +141,6 @@ function LandTaxForm() {
               </div>
             )}
 
-            {/* Payment Method */}
             <div className="form-group full">
               <label htmlFor="paymentMethod">Select Payment Method</label>
               <select id="paymentMethod" name="paymentMethod" required>
@@ -158,7 +154,6 @@ function LandTaxForm() {
             </div>
           </div>
 
-          {/* Total Payable */}
           <div className="form-group full" style={{ marginTop: "1rem", fontWeight: "bold", fontSize: "1.1rem" }}>
             Total Payable: ₹{amount + lateFee}
           </div>
@@ -341,7 +336,6 @@ function LandTaxForm() {
           transform: translateY(-1px);
         }
         
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -369,7 +363,6 @@ function LandTaxForm() {
           }
         }
         
-        /* Responsive adjustments */
         @media (max-width: 768px) {
           .form-grid {
             grid-template-columns: 1fr;
